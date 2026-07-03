@@ -14,7 +14,7 @@ public class ContactoDao implements Dao<Contacto, Integer> {
 
     @Override
     public boolean create(Contacto entidad) {
-        String sql = "INSERT INTO CONTACTOS(nombres, apellidos, telefono, telefono_alternativo, correo, redSocial) VALUES(?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO CONTACTOS(NOMBRE, APELLIDOS, TELEFONO, TELEFONO_ALTERNATIVO, CORREO, RED_SOCIAL) VALUES(?, ?, ?, ?, ?, ?)";
         try (Connection con = SQLConnector.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -45,12 +45,12 @@ public class ContactoDao implements Dao<Contacto, Integer> {
             while (rs.next()) {
                 Contacto c = new Contacto();
                 c.setID(rs.getInt("ID"));
-                c.setNombres(rs.getString("nombres"));
-                c.setApellidos(rs.getString("apellidos"));
-                c.setTelefono(rs.getString("telefono"));
-                c.setTelefonoAlternativo(rs.getString("telefonoAlternativo"));
-                c.setCorreo(rs.getString("correo"));
-                c.setRedSoscial(rs.getString("redSocial"));
+                c.setNombres(rs.getString("NOMBRES"));
+                c.setApellidos(rs.getString("APELLIDOS"));
+                c.setTelefono(rs.getString("TELEFONO"));
+                c.setTelefonoAlternativo(rs.getString("TELEFONO_ALTERNATIVO"));
+                c.setCorreo(rs.getString("CORREO"));
+                c.setRedSoscial(rs.getString("RED_SOCIAL"));
 
                 listaContactos.add(c);
             }
@@ -74,9 +74,9 @@ public class ContactoDao implements Dao<Contacto, Integer> {
                     c.setNombres(rs.getString("nombres"));
                     c.setApellidos(rs.getString("apellidos"));
                     c.setTelefono(rs.getString("telefono"));
-                    c.setTelefonoAlternativo(rs.getString("telefono_alternativo"));
+                    c.setTelefonoAlternativo(rs.getString("telefonoAlternativo"));
                     c.setCorreo(rs.getString("correo"));
-                    c.setRedSoscial(rs.getString("red_social"));
+                    c.setRedSoscial(rs.getString("redSocial"));
 
                     return c;
                 }
