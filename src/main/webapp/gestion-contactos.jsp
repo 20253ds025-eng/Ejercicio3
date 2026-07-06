@@ -39,13 +39,13 @@
                         <tbody>
                         <c:forEach items="${listaContactos}" var="contacto">
                             <tr>
-                                <td><strong>${contacto.id}</strong></td>
+                                <td><strong>${contacto.ID}</strong></td>
                                 <td>${contacto.nombres}</td>
                                 <td>${contacto.apellidos}</td>
                                 <td>${contacto.telefono}</td>
                                 <td>${contacto.telefonoAlternativo}</td>
                                 <td>${contacto.correo}</td>
-                                <td>${contacto.redSocial}</td>
+                                <td>${contacto.redSoscial}</td>
                             </tr>
                         </c:forEach>
                         </tbody>

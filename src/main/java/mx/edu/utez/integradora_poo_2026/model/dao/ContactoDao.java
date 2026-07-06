@@ -14,7 +14,7 @@ public class ContactoDao implements Dao<Contacto, Integer> {
 
     @Override
     public boolean create(Contacto entidad) {
-        String sql = "INSERT INTO CONTACTOS(NOMBRE, APELLIDOS, TELEFONO, TELEFONO_ALTERNATIVO, CORREO, RED_SOCIAL) VALUES(?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO CONTACTOS(NOMBRE, APELLIDOS, TELEFONO, TELEFONO_ALTERNATIVO, CORREO_ELECTRONICO, RED_SOCIAL) VALUES(?, ?, ?, ?, ?, ?)";
         try (Connection con = SQLConnector.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
@@ -45,11 +45,11 @@ public class ContactoDao implements Dao<Contacto, Integer> {
             while (rs.next()) {
                 Contacto c = new Contacto();
                 c.setID(rs.getInt("ID"));
-                c.setNombres(rs.getString("NOMBRES"));
+                c.setNombres(rs.getString("NOMBRE"));
                 c.setApellidos(rs.getString("APELLIDOS"));
                 c.setTelefono(rs.getString("TELEFONO"));
                 c.setTelefonoAlternativo(rs.getString("TELEFONO_ALTERNATIVO"));
-                c.setCorreo(rs.getString("CORREO"));
+                c.setCorreo(rs.getString("CORREO_ELECTRONICO"));
                 c.setRedSoscial(rs.getString("RED_SOCIAL"));
 
                 listaContactos.add(c);
